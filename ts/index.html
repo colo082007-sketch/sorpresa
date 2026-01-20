@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador Sorpresa - Gorila</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background: #1a1a1a; /* Fondo oscuro para que resalte la imagen */
+            color: white;
+        }
+
+        #contador {
+            font-size: 8rem;
+            font-weight: 900;
+            color: #f1c40f;
+            text-shadow: 0 0 20px rgba(241, 196, 15, 0.5);
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: #f1c40f;
+            color: #1a1a1a;
+            border: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background-color: #f39c12;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #imagen-contenedor {
+            margin-top: 20px;
+            display: none;
+            animation: zoomIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        img {
+            max-width: 90vw;
+            max-height: 60vh;
+            border: 8px solid #f1c40f;
+            border-radius: 15px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="contador">3</div>
+    <button id="btnIniciar">¡No presionar!</button>
+
+    <div id="imagen-contenedor">
+        <img id="miImagen" src="gorila.jpg" alt="Gorila Sorpresa">
+    </div>
+
+    <script>
+        const btn = document.getElementById('btnIniciar');
+        const displayContador = document.getElementById('contador');
+        const contenedorImagen = document.getElementById('imagen-contenedor');
+        
+        btn.addEventListener('click', () => {
+            let tiempo = 3;
+            btn.disabled = true;
+            contenedorImagen.style.display = 'none';
+            displayContador.textContent = tiempo;
+
+            const intervalo = setInterval(() => {
+                tiempo--;
+                
+                if (tiempo > 0) {
+                    displayContador.textContent = tiempo;
+                } else {
+                    clearInterval(intervalo);
+                    displayContador.textContent = "pa ti";
+                    contenedorImagen.style.display = 'block';
+                    
+                    lanzarConfeti();
+
+                    btn.disabled = false;
+                    btn.textContent = "Volver a intentar";
+                }
+            }, 1000);
+        });
+
+        function lanzarConfeti() {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#f1c40f', '#ffffff', '#e67e22']
+            });
+        }
+    </script>
+</body>
+</html>
